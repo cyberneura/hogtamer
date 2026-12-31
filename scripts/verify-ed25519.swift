@@ -1,5 +1,5 @@
 // Checks a Sparkle EdDSA signature against a public key, the way an installed
-// Killdeer will check the download.
+// Hogtamer will check the download.
 //
 //   swift scripts/verify-ed25519.swift <public key (base64)> <file> <signature (base64)>
 //

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds dist/Killdeer.app into dist/, ready to run or to be put in a dmg.
+# Builds dist/Hogtamer.app into dist/, ready to run or to be put in a dmg.
 #
 # SwiftPM produces bare executables, so the .app around them is assembled here:
 # the universal binaries, Sparkle.framework, packaging/icons/{icon.icns,Assets.car},
@@ -51,24 +51,24 @@ fi
 # hand back a path that holds the wrong binary (or nothing at all).
 ARCHS=(--arch arm64 --arch x86_64)
 
-echo "Building Killdeer $VERSION (universal) ..."
+echo "Building Hogtamer $VERSION (universal) ..."
 swift build -c release "${ARCHS[@]}"
 BIN_PATH=$(swift build -c release "${ARCHS[@]}" --show-bin-path)
 
-APP="dist/Killdeer.app"
+APP="dist/Hogtamer.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 # Both executables ride in the same bundle. The cask symlinks the cli out of
 # Contents/MacOS into the Homebrew prefix, so a user who installs the app gets
-# `killdeer` on their PATH without a second download to keep in step with it.
-cp "$BIN_PATH/killdeer-app" "$APP/Contents/MacOS/killdeer-app"
-cp "$BIN_PATH/killdeer" "$APP/Contents/MacOS/killdeer"
+# `hogtamer` on their PATH without a second download to keep in step with it.
+cp "$BIN_PATH/hogtamer-app" "$APP/Contents/MacOS/hogtamer-app"
+cp "$BIN_PATH/hogtamer" "$APP/Contents/MacOS/hogtamer"
 
 # Both architectures have to be in there. A single-architecture binary still
 # runs on the machine that built it, so without this check the mistake would
 # only show up on somebody else's Mac.
-for binary in killdeer-app killdeer; do
+for binary in hogtamer-app hogtamer; do
   archs=$(lipo -archs "$APP/Contents/MacOS/$binary")
   case "$archs" in
     *arm64*) ;;
@@ -80,7 +80,7 @@ for binary in killdeer-app killdeer; do
   esac
 done
 
-# killdeer-app finds it through its @executable_path/../Frameworks rpath (see
+# hogtamer-app finds it through its @executable_path/../Frameworks rpath (see
 # Package.swift). ditto keeps the framework's Versions/Current symlinks, which
 # cp -R without -P would not guarantee and which codesign requires.
 mkdir -p "$APP/Contents/Frameworks"
@@ -98,7 +98,7 @@ cp packaging/icons/icon.icns packaging/icons/Assets.car "$APP/Contents/Resources
 # The guard is narrowed the same way, or the comment would trip it every time.
 sed "s|<string>__VERSION__</string>|<string>${VERSION}</string>|g" \
   packaging/Info.plist > "$APP/Contents/Info.plist"
-plutil -insert KilldeerBuildEpoch -integer "$BUILD_EPOCH" "$APP/Contents/Info.plist"
+plutil -insert HogtamerBuildEpoch -integer "$BUILD_EPOCH" "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
 if grep -q "<string>__VERSION__</string>" "$APP/Contents/Info.plist"; then
   echo "Error: the version placeholder is still in the Info.plist." >&2
@@ -113,7 +113,7 @@ if [ "$(printf '%s' "$ED_KEY" | base64 -d 2>/dev/null | wc -c | tr -d ' ')" != 3
 fi
 
 if [ -n "$IDENTITY" ]; then
-  # Signed inside out. `killdeer` is a second Mach-O in Contents/MacOS, which
+  # Signed inside out. `hogtamer` is a second Mach-O in Contents/MacOS, which
   # codesign treats as nested code: signing the bundle without having signed it
   # first seals a binary that carries no signature of its own, and notarization
   # rejects that.
@@ -139,7 +139,7 @@ if [ -n "$IDENTITY" ]; then
     "$SPARKLE/Versions/B/Updater.app"
   codesign --force --options runtime --timestamp --sign "$IDENTITY" "$SPARKLE"
   codesign --force --options runtime --timestamp --sign "$IDENTITY" \
-    "$APP/Contents/MacOS/killdeer"
+    "$APP/Contents/MacOS/hogtamer"
   codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
   codesign --verify --deep --strict --verbose=2 "$APP"
 fi

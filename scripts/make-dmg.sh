@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts dist/Killdeer.app into dist/Killdeer_<version>_universal.dmg.
+# Puts dist/Hogtamer.app into dist/Hogtamer_<version>_universal.dmg.
 #
 # Run scripts/make-app.sh first. Kept separate from it so that notarization can
 # happen in between: the ticket is stapled to the .app, and the dmg has to be
@@ -30,8 +30,8 @@ while [ $# -gt 0 ]; do
 done
 
 VERSION=$(tr -d '[:space:]' < VERSION)
-APP="dist/Killdeer.app"
-DMG="dist/Killdeer_${VERSION}_universal.dmg"
+APP="dist/Hogtamer.app"
+DMG="dist/Hogtamer_${VERSION}_universal.dmg"
 
 if [ ! -d "$APP" ]; then
   echo "Error: $APP does not exist. Run scripts/make-app.sh first." >&2
@@ -55,7 +55,7 @@ cp -R "$APP" "$STAGING/"
 ln -s /Applications "$STAGING/Applications"
 
 rm -f "$DMG"
-hdiutil create -volname "Killdeer" -srcfolder "$STAGING" -ov -format UDZO "$DMG"
+hdiutil create -volname "Hogtamer" -srcfolder "$STAGING" -ov -format UDZO "$DMG"
 
 if [ -n "$IDENTITY" ]; then
   # Signing the dmg itself is separate from signing the app inside it. Without

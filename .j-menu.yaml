@@ -1,32 +1,32 @@
 menu:
   - title: Run the menu bar app (debug)
     help: >-
-      swift run killdeer-app. Ctrl-C to quit. Notifications and Start at Login
-      need a real bundle; use "Build and open Killdeer.app" for those.
-    shell: swift run killdeer-app --interval {interval}
+      swift run hogtamer-app. Ctrl-C to quit. Notifications and Start at Login
+      need a real bundle; use "Build and open Hogtamer.app" for those.
+    shell: swift run hogtamer-app --interval {interval}
     args:
       - name: interval
         prompt: Polling interval in seconds (2 fills the history graph quickest)
         default: "10"
 
-  - title: Build and open Killdeer.app
+  - title: Build and open Hogtamer.app
     help: >-
-      scripts/make-app.sh, then open dist/Killdeer.app. Quit an installed
-      Killdeer first, or Launch Services may bring that one forward instead.
-    shell: scripts/make-app.sh && open dist/Killdeer.app
+      scripts/make-app.sh, then open dist/Hogtamer.app. Quit an installed
+      Hogtamer first, or Launch Services may bring that one forward instead.
+    shell: scripts/make-app.sh && open dist/Hogtamer.app
 
   - title: Build and install locally
     help: >-
       scripts/local-deploy.sh. Builds, signs, notarizes and staples the app,
       then puts it in /Applications in place of the one there. A running
-      Killdeer is left alone: quit it and open it again. Homebrew still
+      Hogtamer is left alone: quit it and open it again. Homebrew still
       records the version it installed, and its next upgrade replaces this
       build.
     shell: scripts/local-deploy.sh
 
-  - title: Quit every running Killdeer
+  - title: Quit every running Hogtamer
     help: Both the installed app and a development build; they share the process name.
-    shell: pkill -x killdeer-app || echo "Killdeer is not running."
+    shell: pkill -x hogtamer-app || echo "Hogtamer is not running."
 
   - title: Run the tests
     shell: swift test
@@ -37,17 +37,17 @@ menu:
   - title: CLI
     submenu:
       - title: scan
-        shell: swift run killdeer scan
+        shell: swift run hogtamer scan
       - title: top
-        shell: swift run killdeer top
+        shell: swift run hogtamer top
       - title: chrome
-        shell: swift run killdeer chrome
+        shell: swift run hogtamer chrome
       - title: agents
-        shell: swift run killdeer agents
+        shell: swift run hogtamer agents
       - title: clean-orphans
-        shell: swift run killdeer clean-orphans
+        shell: swift run hogtamer clean-orphans
       - title: clean-chrome
-        shell: swift run killdeer clean-chrome
+        shell: swift run hogtamer clean-chrome
 
   - title: Build the dmg
     shell: scripts/make-dmg.sh

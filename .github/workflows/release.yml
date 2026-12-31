@@ -167,7 +167,7 @@ jobs:
       - name: Run tests
         run: swift test
 
-      # KilldeerCoreTests covers the detection logic. This covers the two
+      # HogtamerCoreTests covers the detection logic. This covers the two
       # executables built on top of it, which the tests never compile: a menu
       # that no longer type-checks would otherwise reach the build job.
       - name: Build
@@ -286,11 +286,11 @@ jobs:
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          ditto -c -k --keepParent dist/Killdeer.app "$RUNNER_TEMP/Killdeer.zip"
-          xcrun notarytool submit "$RUNNER_TEMP/Killdeer.zip" \
+          ditto -c -k --keepParent dist/Hogtamer.app "$RUNNER_TEMP/Hogtamer.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/Hogtamer.zip" \
             --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" \
             --wait
-          xcrun stapler staple dist/Killdeer.app
+          xcrun stapler staple dist/Hogtamer.app
 
       # Built from the stapled app, so the copy a user drags out carries the
       # ticket. The dmg is then notarized in its own right: without that the
@@ -304,7 +304,7 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           scripts/make-dmg.sh --sign "$APPLE_SIGNING_IDENTITY"
-          DMG="dist/Killdeer_${VERSION}_universal.dmg"
+          DMG="dist/Hogtamer_${VERSION}_universal.dmg"
           xcrun notarytool submit "$DMG" \
             --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" \
             --wait
@@ -320,7 +320,7 @@ jobs:
         env:
           SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
           VERSION: ${{ needs.plan.outputs.version }}
-        run: scripts/make-appcast.sh "dist/Killdeer_${VERSION}_universal.dmg"
+        run: scripts/make-appcast.sh "dist/Hogtamer_${VERSION}_universal.dmg"
 
       # Created as a draft, then published by the job below once everything has
       # succeeded, so that a failed run cannot leave a half-filled release in
@@ -331,7 +331,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
-          DMG="dist/Killdeer_${VERSION}_universal.dmg"
+          DMG="dist/Hogtamer_${VERSION}_universal.dmg"
           # Asked again right before writing: the build took long enough for
           # another run to have published this version meanwhile.
           scripts/check-unpublished.sh "v${VERSION}"
@@ -360,8 +360,8 @@ jobs:
             # while this run was queued behind an earlier one.
             gh release create "v${VERSION}" "$DMG" \
               --target "$GITHUB_SHA" \
-              --draft --title "Killdeer v${VERSION}" \
-              --notes "Killdeer v${VERSION}"
+              --draft --title "Hogtamer v${VERSION}" \
+              --notes "Hogtamer v${VERSION}"
           fi
           gh release upload "v${VERSION}" dist/appcast.xml --clobber
 
@@ -376,15 +376,15 @@ jobs:
           CHECK="$RUNNER_TEMP/uploaded"
           mkdir -p "$CHECK"
           gh release download "v${VERSION}" --dir "$CHECK" --clobber \
-            --pattern "Killdeer_${VERSION}_universal.dmg" --pattern appcast.xml
-          DMG="$CHECK/Killdeer_${VERSION}_universal.dmg"
+            --pattern "Hogtamer_${VERSION}_universal.dmg" --pattern appcast.xml
+          DMG="$CHECK/Hogtamer_${VERSION}_universal.dmg"
           SIGNATURE=$(sed -n 's/.*sparkle:edSignature="\([^"]*\)".*/\1/p' "$CHECK/appcast.xml")
           LENGTH=$(sed -n 's/.* length="\([0-9]*\)".*/\1/p' "$CHECK/appcast.xml")
           if [ "$LENGTH" != "$(stat -f %z "$DMG")" ]; then
             echo "::error::appcast.xml gives length ${LENGTH:-none}, the uploaded dmg is $(stat -f %z "$DMG") bytes."
             exit 1
           fi
-          PUBLIC_KEY=$(plutil -extract SUPublicEDKey raw dist/Killdeer.app/Contents/Info.plist)
+          PUBLIC_KEY=$(plutil -extract SUPublicEDKey raw dist/Hogtamer.app/Contents/Info.plist)
           swift scripts/verify-ed25519.swift "$PUBLIC_KEY" "$DMG" "$SIGNATURE"
 
   # Publishes the draft only once the build has succeeded. If it has not, the
@@ -427,7 +427,7 @@ jobs:
           # An upload that broke off leaves an asset in the "starter" state.
           assets=$(gh release view "v${VERSION}" --json assets \
             --jq '.assets[] | select(.state == "uploaded") | .name')
-          for name in "Killdeer_${VERSION}_universal.dmg" appcast.xml; do
+          for name in "Hogtamer_${VERSION}_universal.dmg" appcast.xml; do
             if ! printf '%s\n' "$assets" | grep -qxF "$name"; then
               echo "::error::the draft v${VERSION} has no ${name}; re-run the build job."
               exit 1

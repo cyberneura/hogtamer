@@ -21,7 +21,7 @@ npx --yes esbuild@0.25.12 scripts/beckwell/bridge.js --bundle --format=iife --ta
   cat "$work/engine.js"
   printf '"""#\n}\n'
 } > "$work/BeckwellEngine.swift"
-engine=Sources/KilldeerApp/BeckwellEngine.swift
+engine=Sources/HogtamerApp/BeckwellEngine.swift
 license=scripts/beckwell/LICENSE
 if [[ "${1:-}" == --check ]]; then
   cmp "$work/BeckwellEngine.swift" "$engine"

@@ -13,7 +13,7 @@ not a guarantee about margins after macOS normalizes the displayed icon.
 `AppIcon.iconset` keeps 16pt @2x distinct from 32pt @1x even though both are 32px.
 `scripts/macos-icon.swift` emits largest-first ICNS with ARGB small entries and
 Assets.car, then verifies 12 IconServices renders and 7 app-catalog renders, plus 3 native background-edge assertions.
-Run `swift scripts/macos-icon.swift verify resources/app-icons/AppIcon.iconset packaging/icons Killdeer`
+Run `swift scripts/macos-icon.swift verify resources/app-icons/AppIcon.iconset packaging/icons Hogtamer`
 without regeneration to verify the committed output. Rendering uses native APIs;
 it is not an automated Dock or System Settings UI test.
 
@@ -33,6 +33,6 @@ encode/decode round trip through NSBitmapImageRep, which can re-export
 `gAMA=2.2` and make dark colors pale in other decoders. The shared helper rejects
 missing sRGB or conflicting gamma/ICC metadata before native verification.
 
-If the SVG changes the plate or the bird's bounds, re-measure `body` and
+If the SVG changes the plate or the chip's bounds, re-measure `body` and
 `glyph` in `layout.json` (pixel rectangles on the 1024px master) before
 regenerating.
