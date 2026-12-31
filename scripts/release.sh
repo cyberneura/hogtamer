@@ -117,4 +117,4 @@ fi
 echo "Watching run ${RUN_ID} ..."
 gh run watch "${RUN_ID}" --exit-status
 
-echo "Done: https://github.com/cyberneura/killdeer/releases/tag/v${VERSION}"
+echo "Done: https://github.com/cyberneura/hogtamer/releases/tag/v${VERSION}"

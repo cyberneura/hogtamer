@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Killdeer from this checkout, signs and notarizes it, and installs it
+# Builds Hogtamer from this checkout, signs and notarizes it, and installs it
 # in /Applications in place of the copy that is there.
 #
 #   scripts/local-deploy.sh
@@ -11,7 +11,7 @@
 # from a release only in where it was built.
 #
 # Needs the Developer ID certificate in the keychain and a notarytool keychain
-# profile (xcrun notarytool store-credentials). A running Killdeer is not
+# profile (xcrun notarytool store-credentials). A running Hogtamer is not
 # stopped: it keeps running the old build until it is quit and opened again.
 set -euo pipefail
 
@@ -33,9 +33,9 @@ if [ ! -d "$DEST_DIR" ]; then
 fi
 DEST_DIR=$(cd "$DEST_DIR" && pwd -P)
 
-APP="$PWD/dist/Killdeer.app"
-DEST="$DEST_DIR/Killdeer.app"
-# make-app.sh starts by deleting dist/Killdeer.app. Were that the installed
+APP="$PWD/dist/Hogtamer.app"
+DEST="$DEST_DIR/Hogtamer.app"
+# make-app.sh starts by deleting dist/Hogtamer.app. Were that the installed
 # copy, it would be gone before there was anything to put in its place.
 # Compared as directories and not as text: dist may be a link.
 if [ "$APP" = "$DEST" ] || { [ -e dist ] && [ dist -ef "$DEST_DIR" ]; }; then
@@ -82,10 +82,10 @@ trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 
 echo "Notarizing (this waits on Apple, usually a few minutes) ..."
-ditto -c -k --keepParent "$APP" "$WORK/Killdeer.zip"
+ditto -c -k --keepParent "$APP" "$WORK/Hogtamer.zip"
 # Not stopped by a failed submission here: the result file holds Apple's
 # answer, and the check below reports it instead of the script ending silent.
-xcrun notarytool submit "$WORK/Killdeer.zip" --keychain-profile "$NOTARY_PROFILE" \
+xcrun notarytool submit "$WORK/Hogtamer.zip" --keychain-profile "$NOTARY_PROFILE" \
   --wait --output-format json > "$WORK/result.json" || true
 STATUS=$(plutil -extract status raw -o - "$WORK/result.json" 2>/dev/null || true)
 if [ "$STATUS" != "Accepted" ]; then
@@ -99,9 +99,9 @@ spctl --assess --type execute --verbose=2 "$APP"
 
 # Staged inside the destination so that the last step is a rename on one
 # volume: the app is whole at its path or not there, never half copied.
-STAGING=$(mktemp -d "$DEST_DIR/.killdeer-deploy.XXXXXX")
-ditto "$APP" "$STAGING/Killdeer.app"
-codesign --verify --deep --strict "$STAGING/Killdeer.app"
+STAGING=$(mktemp -d "$DEST_DIR/.hogtamer-deploy.XXXXXX")
+ditto "$APP" "$STAGING/Hogtamer.app"
+codesign --verify --deep --strict "$STAGING/Hogtamer.app"
 if [ -e "$DEST" ] || [ -L "$DEST" ]; then
   mv "$DEST" "$STAGING/previous.app"
 fi
@@ -111,16 +111,16 @@ if [ -e "$DEST" ] || [ -L "$DEST" ]; then
   echo "Error: $DEST appeared while it was being replaced." >&2
   exit 1
 fi
-mv "$STAGING/Killdeer.app" "$DEST"
-if [ -e "$DEST/Killdeer.app" ] ||
+mv "$STAGING/Hogtamer.app" "$DEST"
+if [ -e "$DEST/Hogtamer.app" ] ||
    [ "$(plutil -extract CFBundleShortVersionString raw "$DEST/Contents/Info.plist" 2>/dev/null || true)" != "$VERSION" ]; then
   echo "Error: $DEST is not the build that was just made." >&2
   exit 1
 fi
 INSTALLED=1
 
-echo "Installed Killdeer $VERSION: $DEST"
-echo "Quit Killdeer from its menu and open it again to run this build."
+echo "Installed Hogtamer $VERSION: $DEST"
+echo "Quit Hogtamer from its menu and open it again to run this build."
 
 # Two bundles with one identifier leave Launch Services free to open either,
 # and the one in dist/ is now the copy nobody means. The install is done by

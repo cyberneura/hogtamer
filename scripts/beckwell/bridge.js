@@ -51,7 +51,7 @@ globalThis.startChat = (agent, cwd, model, instructions) => {
   } else if (agent === 'codex') {
     protocol = createCodexProtocol(host, {
       ...options, requireNoMcpTools: true,
-      clientInfo: { name: 'killdeer', title: 'Killdeer', version: '1' },
+      clientInfo: { name: 'hogtamer', title: 'Hogtamer', version: '1' },
       threadParams: {
         cwd, approvalPolicy: 'never', sandbox: 'read-only', ephemeral: true,
         developerInstructions: instructions,

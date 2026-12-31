@@ -1,10 +1,10 @@
-# Killdeer — Design Document
+# Hogtamer — Design Document
 
 ## Overview
 A macOS menu bar app. It detects runaway processes (especially orphaned Chrome Helpers left behind by AI agents), warns about them, and makes them easy to Kill.
 
 ## Name
-**Killdeer** — a North American bird. It is wary and known for "sounding the alarm", and its name contains `kill`.
+**Hogtamer** — tamer of CPU hogs, the processes that take the whole processor for themselves.
 
 ## Owner
 cyberneura
@@ -18,12 +18,12 @@ cyberneura
 ## MVP features (implemented first)
 1. **Process monitoring**: detection by scoring every second (CPU threshold + extra points for orphaned processes; no single criterion decides on its own, to avoid false positives)
 2. **Menu bar icon changes**: normal = the usual icon / warning = a colour change. A CPU use meter
-   (an upright gauge in 10% steps) is always shown to the right of the bird. Colour expresses warnings and shape expresses load; the two meanings are never mixed.
+   (an upright gauge in 10% steps) is always shown to the right of the chip. Colour expresses warnings and shape expresses load; the two meanings are never mixed.
    The gauge draws its frame even at 0%, so the status item does not change width right after launch.
    **The display style can be switched in the settings** (CYBERNEURA-DEV-1099, `MeterStyle`. From both
    Menu Bar Style in the menu and Settings…. Saved in UserDefaults as `meterStyle`):
-   bird + gauge (default) / ring gauge (two concentric rings: the outer one is the 1st, the inner one the 2nd. Both start at 0% at seven o'clock and run clockwise to 100% at five o'clock) / flapping bird
-   (still at 0, faster as the value rises. `FlapRate` sets the interval, capped at 12.5 fps) / per-core bars /
+   chip + gauge (default) / ring gauge (two concentric rings: the outer one is the 1st, the inner one the 2nd. Both start at 0% at seven o'clock and run clockwise to 100% at five o'clock) / rocking chip
+   (still at 0, faster as the value rises. `RockRate` sets the interval, capped at 12.5 fps) / per-core bars /
    core heatmap (tile shade = alpha. With 17 or more cores, neighbours are averaged down to at most 16. At the right-hand edge, a meter for the top parameter other than the CPU) /
    moon phase / weather (sun → cloud → rain → thunder) / coffee cup (liquid level = 1st, overflows at 100%. Steam = 2nd, or the 1st when the 2nd cannot be read) /
    history graph (the last 30 readings = 5 minutes at the default interval. A bar graph that stacks the top 2–4 parameters one row each. The row count is a setting.
@@ -61,7 +61,7 @@ cyberneura
    (the stage at which Apple says performance starts to be affected; fair comes and goes during ordinary work, so it does not warn),
    the icon turns red, the menu shows one line, and a notification is sent once when it starts.
    The thermal state is received through `thermalStateDidChangeNotification` (so a state entered and left between polls is not missed).
-   Killdeer does not make its own judgement from temperature thresholds — the OS is what knows whether it is throttling,
+   Hogtamer does not make its own judgement from temperature thresholds — the OS is what knows whether it is throttling,
    and the temperature sensors are a private API that differs between models
 7. **Open Activity Monitor**: the way out for when you want more detail
 8. **Chrome instance list**: lists the running Chromium-based browsers one instance at a time, with the profile,
@@ -70,7 +70,7 @@ cyberneura
    connected to. The CLI shows every field; the menu shows a one-line summary
 9. **List of heavy processes (Top Processes)**: not limited to Chrome and without going through runaway detection (the score),
    the menu shows the top 5 processes by CPU use (excluding those under 1%), each of which can be Killed with two presses.
-   This answers "what is heavy?" before anything counts as a runaway. The CLI is `killdeer top`.
+   This answers "what is heavy?" before anything counts as a runaway. The CLI is `hogtamer top`.
    Other users' processes (root daemons, WindowServer) are included in the list but not in runaway detection
    (they cannot be terminated, and since there is no telling when ps read them, their CPU % is approximate and could trigger false notifications).
    `proc_pidinfo` cannot read them, so the CPU time and RSS come from the setuid root `/bin/ps`
@@ -87,7 +87,7 @@ cyberneura
 
 10. **AI agent instance list (AI Agents)**: lists the running Claude Code / Codex sessions one at a time, with the working directory,
    what launched them, the processes under them, and their total CPU / memory. When 20 or more of the same agent
-   run in parallel, it becomes unclear which session is slowing the machine down. The CLI is `killdeer agents`.
+   run in parallel, it becomes unclear which session is slowing the machine down. The CLI is `hogtamer agents`.
    The menu shows a one-line summary with the list of processes below it (by CPU, each line with a two-stage Kill)
 
 ## Next features
@@ -157,7 +157,7 @@ cyberneura
   it is misjudged as an orphan (none was found in live scans of Chrome / VS Code / Orca / 1Password). `--type` is read the same way Chromium reads it
   (whitespace around each argument is trimmed before reading, the last occurrence wins, `-type` is the same, nothing after `--` is read). Executables outside a bundle are excluded (any CLI might take `--type=`).
   The crashpad handler goes into the orphan lines of `ChromeInspector` but is excluded here. `clean-chrome`
-  narrows the cleanup to orphans of the browsers that `killdeer chrome` handles. The clean commands parse their arguments strictly; an unknown argument or a
+  narrows the cleanup to orphans of the browsers that `hogtamer chrome` handles. The clean commands parse their arguments strictly; an unknown argument or a
   repeated `--app` stops with the usage text (because a typo that drops the filter would target every app)
 - **The default profile**: when `--profile-directory` is absent, do not assume `Default`. Chromium
   reopens the last used profile, so `profile.last_used` in `Local State` is read
@@ -203,7 +203,7 @@ cyberneura
 - **Reference implementations**: exelban/Stats (Swift) or lablup/all-smi (Rust, IOReport+SMC, sudoless)
 - **No macsmc crate** — last updated 2020-07, before Apple Silicon was released
 - **License notices**: `LICENSE` (MIT) and `THIRD-PARTY-NOTICES.txt` are embedded in the binary through the generated
-  `Sources/KilldeerCore/Licenses.swift`, and shown by `killdeer --license` and
+  `Sources/HogtamerCore/Licenses.swift`, and shown by `hogtamer --license` and
   Third-Party Licenses… in the menu. **When adding or upgrading a dependency, or changing `LICENSE`,
   rerun `scripts/generate-third-party-notices.sh` and commit both files**
   (the release.yml test job detects staleness with `--check`, and a test checks that the embedded text matches the files).

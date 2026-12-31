@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Linked into the bare executable (see linkerSettings in Package.swift) so that
+  `swift run hogtamer-app` still comes up as an agent instead of a Dock app.
+  Development only.
+
+  What a user's Mac reads is packaging/Info.plist, the one make-app.sh puts in
+  Hogtamer.app. This file deliberately carries no version: two plists both
+  claiming a version is two places to bump, and the one nobody remembers to
+  bump is this one.
+-->
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Hogtamer</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.cyberneura.hogtamer</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

@@ -4,41 +4,41 @@
             "type": "swift",
             "request": "launch",
             "args": [],
-            "cwd": "${workspaceFolder:killdeer}",
-            "name": "Debug killdeer",
-            "target": "killdeer",
+            "cwd": "${workspaceFolder}",
+            "name": "Debug hogtamer",
+            "target": "hogtamer",
             "configuration": "debug",
-            "preLaunchTask": "swift: Build Debug killdeer"
+            "preLaunchTask": "swift: Build Debug hogtamer"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
-            "cwd": "${workspaceFolder:killdeer}",
-            "name": "Release killdeer",
-            "target": "killdeer",
+            "cwd": "${workspaceFolder}",
+            "name": "Release hogtamer",
+            "target": "hogtamer",
             "configuration": "release",
-            "preLaunchTask": "swift: Build Release killdeer"
+            "preLaunchTask": "swift: Build Release hogtamer"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
-            "cwd": "${workspaceFolder:killdeer}",
-            "name": "Debug killdeer-app",
-            "target": "killdeer-app",
+            "cwd": "${workspaceFolder}",
+            "name": "Debug hogtamer-app",
+            "target": "hogtamer-app",
             "configuration": "debug",
-            "preLaunchTask": "swift: Build Debug killdeer-app"
+            "preLaunchTask": "swift: Build Debug hogtamer-app"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
-            "cwd": "${workspaceFolder:killdeer}",
-            "name": "Release killdeer-app",
-            "target": "killdeer-app",
+            "cwd": "${workspaceFolder}",
+            "name": "Release hogtamer-app",
+            "target": "hogtamer-app",
             "configuration": "release",
-            "preLaunchTask": "swift: Build Release killdeer-app"
+            "preLaunchTask": "swift: Build Release hogtamer-app"
         }
     ]
 }

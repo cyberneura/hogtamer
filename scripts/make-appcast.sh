@@ -2,7 +2,7 @@
 # Signs a release dmg for Sparkle and writes dist/appcast.xml, the feed that
 # Check for Updates… reads (SUFeedURL points at it in the latest Release).
 #
-#   SPARKLE_ED_PRIVATE_KEY=<base64 key> scripts/make-appcast.sh dist/Killdeer_<version>_universal.dmg
+#   SPARKLE_ED_PRIVATE_KEY=<base64 key> scripts/make-appcast.sh dist/Hogtamer_<version>_universal.dmg
 #
 # Run it on the dmg as it will be uploaded: after notarization and stapling,
 # both of which change the file and so the signature. Needs the Sparkle tools
@@ -34,10 +34,10 @@ if [ ! -x "$SIGN_UPDATE" ]; then
   exit 1
 fi
 
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/killdeer-appcast.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/hogtamer-appcast.XXXXXX")
 MOUNT="$WORK/mount"
 cleanup() {
-  if [ -d "$MOUNT/Killdeer.app" ]; then
+  if [ -d "$MOUNT/Hogtamer.app" ]; then
     hdiutil detach "$MOUNT" -quiet || hdiutil detach "$MOUNT" -force -quiet || true
   fi
   rm -rf "$WORK" || true
@@ -46,7 +46,7 @@ trap cleanup EXIT
 
 mkdir "$MOUNT"
 hdiutil attach "$DMG" -readonly -nobrowse -noautoopen -mountpoint "$MOUNT" -quiet
-PLIST="$MOUNT/Killdeer.app/Contents/Info.plist"
+PLIST="$MOUNT/Hogtamer.app/Contents/Info.plist"
 read_key() { plutil -extract "$1" raw "$PLIST"; }
 BUNDLE_VERSION=$(read_key CFBundleVersion)
 SHORT_VERSION=$(read_key CFBundleShortVersionString)
@@ -86,10 +86,10 @@ cat > "$WORK/appcast.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>Killdeer</title>
+    <title>Hogtamer</title>
     <link>$REPO_URL</link>
     <item>
-      <title>Killdeer $SHORT_VERSION</title>
+      <title>Hogtamer $SHORT_VERSION</title>
       <pubDate>$PUB_DATE</pubDate>
       <link>$REPO_URL/releases/tag/v$SHORT_VERSION</link>
       <sparkle:version>$BUNDLE_VERSION</sparkle:version>
@@ -103,4 +103,4 @@ cat > "$WORK/appcast.xml" <<XML
 XML
 xmllint --noout "$WORK/appcast.xml"
 mv "$WORK/appcast.xml" "$OUT"
-echo "Wrote $OUT for Killdeer $SHORT_VERSION ($DMG_URL)"
+echo "Wrote $OUT for Hogtamer $SHORT_VERSION ($DMG_URL)"

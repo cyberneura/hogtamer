@@ -3,28 +3,28 @@
 import PackageDescription
 
 let package = Package(
-    name: "Killdeer",
+    name: "Hogtamer",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .library(name: "KilldeerCore", targets: ["KilldeerCore"]),
-        .executable(name: "killdeer", targets: ["KilldeerCLI"]),
-        .executable(name: "killdeer-app", targets: ["KilldeerApp"])
+        .library(name: "HogtamerCore", targets: ["HogtamerCore"]),
+        .executable(name: "hogtamer", targets: ["HogtamerCLI"]),
+        .executable(name: "hogtamer-app", targets: ["HogtamerApp"])
     ],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.0")
     ],
     targets: [
-        .target(name: "KilldeerCore"),
+        .target(name: "HogtamerCore"),
         .executableTarget(
-            name: "KilldeerCLI",
-            dependencies: ["KilldeerCore"]
+            name: "HogtamerCLI",
+            dependencies: ["HogtamerCore"]
         ),
         .executableTarget(
-            name: "KilldeerApp",
+            name: "HogtamerApp",
             dependencies: [
-                "KilldeerCore",
+                "HogtamerCore",
                 .product(name: "Sparkle", package: "Sparkle")
             ],
             exclude: ["Info.plist"],
@@ -33,7 +33,7 @@ let package = Package(
                     "-Xlinker", "-sectcreate",
                     "-Xlinker", "__TEXT",
                     "-Xlinker", "__info_plist",
-                    "-Xlinker", "Sources/KilldeerApp/Info.plist",
+                    "-Xlinker", "Sources/HogtamerApp/Info.plist",
                     // Where make-app.sh puts Sparkle.framework.
                     "-Xlinker", "-rpath",
                     "-Xlinker", "@executable_path/../Frameworks"
@@ -41,8 +41,8 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "KilldeerCoreTests",
-            dependencies: ["KilldeerCore"]
+            name: "HogtamerCoreTests",
+            dependencies: ["HogtamerCore"]
         )
     ]
 )

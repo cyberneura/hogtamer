@@ -25,4 +25,4 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Verify native icon rendering
-        run: swift scripts/macos-icon.swift verify resources/app-icons/AppIcon.iconset packaging/icons Killdeer
+        run: swift scripts/macos-icon.swift verify resources/app-icons/AppIcon.iconset packaging/icons Hogtamer

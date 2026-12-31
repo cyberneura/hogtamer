@@ -2,26 +2,26 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   The Info.plist for the built app. scripts/make-app.sh fills in the version
-  from VERSION and adds the Unix build time as KilldeerBuildEpoch.
+  from VERSION and adds the Unix build time as HogtamerBuildEpoch.
 
   A SwiftPM executable has no Info.plist of its own, so everything macOS reads
   about the app comes from here: its identity, its icon, and the LSUIElement
   that keeps a menu bar app out of the Dock and the app switcher.
 
-  Sources/KilldeerApp/Info.plist is a different file for a different job. That
-  one is linked into the bare executable so that `swift run killdeer-app` still
+  Sources/HogtamerApp/Info.plist is a different file for a different job. That
+  one is linked into the bare executable so that `swift run hogtamer-app` still
   behaves like an agent; this one is what a user's Mac reads.
 -->
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>Killdeer</string>
+	<string>Hogtamer</string>
 	<key>CFBundleDisplayName</key>
-	<string>Killdeer</string>
+	<string>Hogtamer</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.cyberneura.killdeer</string>
+	<string>com.cyberneura.hogtamer</string>
 	<key>CFBundleExecutable</key>
-	<string>killdeer-app</string>
+	<string>hogtamer-app</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleInfoDictionaryVersion</key>
@@ -33,7 +33,7 @@
 	<key>CFBundleIconFile</key>
 	<string>icon.icns</string>
 	<key>CFBundleIconName</key>
-	<string>Killdeer</string>
+	<string>Hogtamer</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>LSApplicationCategoryType</key>
@@ -56,7 +56,7 @@
 	  Changing it after a release strands every copy already installed.
 	-->
 	<key>SUFeedURL</key>
-	<string>https://github.com/cyberneura/killdeer/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/cyberneura/hogtamer/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>NoHjK4FU+1KdOGd/oZCm/wnFbJUIHFiBMoSEU8ksJVY=</string>
 	<key>SUEnableAutomaticChecks</key>
