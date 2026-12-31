@@ -53,7 +53,7 @@ Press ⌘⌥⇧K anywhere to open the same panel in its own window. This helps w
 
 ## Search every process, as a list or a tree
 
-![Searching "Chrome" in Tree mode shows Google Chrome under launchd with its helper processes under it](images/process-tree.png)
+![Tree mode shows each process under the one that started it: yes and Hogtamer under launchd, and claude under Hogtamer](images/process-tree.png)
 
 **All Processes** lists the processes of every user, except `kernel_task`. Click a column to sort by name, PID, CPU,
 memory or memory as a share of the RAM. Search by name, PID or the path of the program. **Tree** shows each process
@@ -63,7 +63,7 @@ the row you want does not jump away.
 
 ## Stop a process without hitting the wrong one
 
-![Terminate process? asks for confirmation before stopping yes, PID 96006](images/terminate.png)
+![Terminate process? asks for confirmation before stopping yes, PID 18718](images/terminate.png)
 
 Select a process and press **Terminate**. After you confirm, Hogtamer asks the process to quit, waits three seconds,
 and forces it to stop only if it is still running. Before each step it checks that the PID still belongs to the same
